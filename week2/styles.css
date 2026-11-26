@@ -1,10 +1,10 @@
 :root {
-  --brand: #1d4e89;
-  --brand-soft: #e0ecf8;
+  --brand: #558b2f;
+  --brand-soft: #eef5e6;
   --surface: #ffffff;
-  --page: #f4f7fa;
+  --page: #f7faf3;
   --text: #1f2933;
-  --border: #d9e2ec;
+  --border: #dce6d1;
   --radius: 8px;
 }
 
@@ -112,5 +112,5 @@ button {
 }
 
 button:hover {
-  background: #163b69;
+  background: #3e6921;
 }
