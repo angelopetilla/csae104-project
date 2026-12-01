@@ -35,10 +35,11 @@
       </nav>
 
       <div class="header-actions">
+        <button id="openAddNotice" class="btn-accent hidden" type="button">+ Post Notice</button>
         <button id="openLogin" class="btn-outline" type="button">Log In</button>
         <button id="openRegister" class="btn-accent" type="button">Register</button>
         <button id="logout" class="btn-outline hidden" type="button">Log Out</button>
-        <button id="themeToggle" class="theme" type="button">Dark</button>
+        <button id="themeToggle" class="theme" type="button" aria-label="Toggle color theme">Dark</button>
       </div>
     </header>
 
@@ -46,58 +47,111 @@
       <main id="notices">
         <section class="hero-landscape" aria-label="Campus Spotlight">
           <div class="hero-text">
-            <span id="portalTag" class="tag">Guest Portal &bull; Week 4</span>
+            <div class="hero-meta">
+              <span id="portalTag" class="tag">Guest Portal &bull; Week 4</span>
+              <span id="noticeCount" class="count-pill">6 Active Notices</span>
+            </div>
             <h2 id="welcomeText">Welcome to Palapad, San Fabian, Pangasinan</h2>
             <p id="welcomeSubtext">
-              Browse public school announcements, schedules, and campus updates. Register or log in to personalize your student or parent portal view.
+              Browse public school announcements, schedules, and campus updates. Register or log in to personalize your student or parent portal view and post announcements.
             </p>
+            <div id="heroAuthPrompt" class="hero-cta">
+              <button type="button" class="btn-primary-inline" data-action="register">Create Free Account</button>
+              <button type="button" class="btn-secondary-inline" data-action="login">Member Log In</button>
+            </div>
           </div>
-          <div class="hero-media">
+          <figure class="hero-media">
             <img src="palapadSchool.jpg" alt="Palapad school campus courtyard in landscape view">
+            <figcaption>Palapad Campus Grounds &bull; San Fabian, Pangasinan</figcaption>
+          </figure>
+        </section>
+
+        <!-- Optional Post Notice Panel (Visible when Logged In) -->
+        <section id="addNoticePanel" class="add-notice-card hidden" aria-label="Create New Notice">
+          <div class="add-notice-header">
+            <h3>Post a School Notice</h3>
+            <button id="closeAddNotice" type="button" class="btn-text">Cancel</button>
           </div>
+          <form id="noticeForm" class="notice-form-grid">
+            <input name="title" placeholder="Notice Title (e.g., Science Fair Briefing)" required>
+            <select name="tag" aria-label="Notice Category">
+              <option value="Announcements">Announcements</option>
+              <option value="Academics">Academics</option>
+              <option value="Campus Life">Campus Life</option>
+              <option value="Enrollment">Enrollment</option>
+              <option value="Safety">Safety</option>
+              <option value="Community">Community</option>
+            </select>
+            <textarea name="message" rows="2" placeholder="Write the announcement details..." required></textarea>
+            <button type="submit" class="btn-primary">Publish Notice</button>
+          </form>
         </section>
 
         <div class="notices-toolbar">
-          <h2>Latest Notices</h2>
-          <input
-            id="search"
-            type="search"
-            placeholder="Search notices by title, tag, or keyword..."
-            aria-label="Search notices"
-          >
+          <div>
+            <h2>Latest Notices</h2>
+            <p class="section-subtitle">Filter by category or search keywords below</p>
+          </div>
+          <div class="search-wrap">
+            <input
+              id="search"
+              type="search"
+              placeholder="Search title, tag, or keyword..."
+              aria-label="Search notices"
+            >
+            <button id="clearSearch" type="button" class="btn-clear hidden" aria-label="Clear search">Clear</button>
+          </div>
+        </div>
+
+        <div id="categoryFilters" class="filter-bar" role="group" aria-label="Filter notices by category">
+          <button type="button" class="filter-chip active" data-category="All">All</button>
+          <button type="button" class="filter-chip" data-category="Announcements">Announcements</button>
+          <button type="button" class="filter-chip" data-category="Academics">Academics</button>
+          <button type="button" class="filter-chip" data-category="Campus Life">Campus Life</button>
+          <button type="button" class="filter-chip" data-category="Enrollment">Enrollment</button>
+          <button type="button" class="filter-chip" data-category="Safety">Safety</button>
+          <button type="button" class="filter-chip" data-category="Community">Community</button>
         </div>
 
         <div class="notices"></div>
       </main>
 
       <aside id="schedules">
-        <h2>Important Dates</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Event / Advisory</th>
-              <th>Schedule</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>PTA Meeting</td>
-              <td>Friday, 8:30 AM</td>
-            </tr>
-            <tr>
-              <td>Exam Reminders</td>
-              <td>Next Monday</td>
-            </tr>
-            <tr>
-              <td>Clean &amp; Green Drive</td>
-              <td>Wednesday, 7:00 AM</td>
-            </tr>
-            <tr>
-              <td>Office Inquiries</td>
-              <td>Mon–Fri, 8:00 AM–4:00 PM</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="sidebar-card">
+          <h2>Important Dates</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Event / Advisory</th>
+                <th>Schedule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PTA Meeting</td>
+                <td>Friday, 8:30 AM</td>
+              </tr>
+              <tr>
+                <td>Exam Reminders</td>
+                <td>Next Monday</td>
+              </tr>
+              <tr>
+                <td>Clean &amp; Green Drive</td>
+                <td>Wednesday, 7:00 AM</td>
+              </tr>
+              <tr>
+                <td>Office Inquiries</td>
+                <td>Mon–Fri, 8:00 AM–4:00 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sidebar-card campus-note">
+          <h3>Campus Office Hours</h3>
+          <p><strong>Location:</strong> Brgy. Palapad, San Fabian, Pangasinan</p>
+          <p><strong>Registrar &amp; Admin:</strong> Monday to Friday, 8:00 AM – 4:00 PM</p>
+        </div>
       </aside>
 
       <footer id="info">
@@ -112,6 +166,7 @@
       <div class="auth-header">
         <img src="palapadLogo.png" alt="Palapad School Logo" class="school-logo">
         <h2>Create Account</h2>
+        <p class="auth-sub">Join the Palapad School Notices Portal</p>
       </div>
       <input name="name" placeholder="Full Name" required>
       <input name="email" type="email" placeholder="Email" required>
@@ -132,6 +187,7 @@
       <div class="auth-header">
         <img src="palapadLogo.png" alt="Palapad School Logo" class="school-logo">
         <h2>Log In</h2>
+        <p class="auth-sub">Welcome back to Palapad, San Fabian</p>
       </div>
       <input name="email" type="email" placeholder="Email" required>
       <input name="password" type="password" placeholder="Password" required>

@@ -1,4 +1,4 @@
-import { notices } from "./notices.js";
+import { notices as defaultNotices } from "./notices.js";
 
 const screens = document.querySelectorAll(".screen");
 const show = (id) => {
@@ -10,14 +10,22 @@ const show = (id) => {
 // Show splash screen for 2 seconds, then open the Notices Board
 setTimeout(() => show("board"), 2000);
 
+// State (stored in localStorage so custom posts and pins persist)
+let allNotices = JSON.parse(localStorage.getItem("palapadNotices")) ?? [...defaultNotices];
+let pinnedIds = JSON.parse(localStorage.getItem("palapadPinned")) ?? [];
+let activeCategory = "All";
+
 // UI elements for Guest vs. Logged-In state
 const openLoginBtn = document.querySelector("#openLogin");
 const openRegisterBtn = document.querySelector("#openRegister");
+const openAddNoticeBtn = document.querySelector("#openAddNotice");
 const logoutBtn = document.querySelector("#logout");
 const userBadge = document.querySelector("#userBadge");
 const portalTag = document.querySelector("#portalTag");
 const welcomeText = document.querySelector("#welcomeText");
 const welcomeSubtext = document.querySelector("#welcomeSubtext");
+const heroAuthPrompt = document.querySelector("#heroAuthPrompt");
+const addNoticePanel = document.querySelector("#addNoticePanel");
 
 const updateAuthUI = (user) => {
   if (user) {
@@ -25,18 +33,23 @@ const updateAuthUI = (user) => {
     portalTag.textContent = "Student / Parent Portal • Week 4";
     welcomeText.textContent = `Welcome, ${user.name}!`;
     welcomeSubtext.textContent =
-      "You are logged in to the Palapad, San Fabian, Pangasinan School Notices Board.";
+      "You are logged in to the Palapad, San Fabian, Pangasinan School Notices Board. Pin important updates or post a new notice.";
     openLoginBtn.classList.add("hidden");
     openRegisterBtn.classList.add("hidden");
+    heroAuthPrompt.classList.add("hidden");
+    openAddNoticeBtn.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
   } else {
     userBadge.textContent = "Guest View • San Fabian, Pangasinan";
     portalTag.textContent = "Guest Portal • Week 4";
     welcomeText.textContent = "Welcome to Palapad, San Fabian, Pangasinan";
     welcomeSubtext.textContent =
-      "Browse public school announcements, schedules, and campus updates. Register or log in to personalize your portal view.";
+      "Browse public school announcements, schedules, and campus updates. Register or log in to personalize your student or parent portal view and post announcements.";
     openLoginBtn.classList.remove("hidden");
     openRegisterBtn.classList.remove("hidden");
+    heroAuthPrompt.classList.remove("hidden");
+    openAddNoticeBtn.classList.add("hidden");
+    addNoticePanel.classList.add("hidden");
     logoutBtn.classList.add("hidden");
   }
 };
@@ -44,18 +57,25 @@ const updateAuthUI = (user) => {
 // Navigation & Auth Screen Switching
 document.addEventListener("click", (e) => {
   const id = e.target.id;
+  const action = e.target.dataset.action;
 
-  if (id === "toLogin" || id === "openLogin") {
+  if (id === "toLogin" || id === "openLogin" || action === "login") {
     e.preventDefault();
     show("login");
   }
-  if (id === "toRegister" || id === "openRegister") {
+  if (id === "toRegister" || id === "openRegister" || action === "register") {
     e.preventDefault();
     show("register");
   }
   if (e.target.classList.contains("backToBoard")) {
     e.preventDefault();
     show("board");
+  }
+  if (id === "openAddNotice") {
+    addNoticePanel.classList.toggle("hidden");
+  }
+  if (id === "closeAddNotice") {
+    addNoticePanel.classList.add("hidden");
   }
   if (id === "logout") {
     localStorage.removeItem("currentUser");
@@ -132,51 +152,139 @@ if (savedUser) {
   updateAuthUI(savedUser);
 }
 
-// Notices Rendering & Live Search
+// Post New Notice (Logged-In Users)
+const noticeForm = document.querySelector("#noticeForm");
+noticeForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = noticeForm.elements;
+  const activeUser = JSON.parse(localStorage.getItem("currentUser"));
+
+  const newNotice = {
+    id: Date.now(),
+    tag: f.tag.value,
+    date: new Date().toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }),
+    author: activeUser?.name ?? "School Member",
+    title: f.title.value.trim(),
+    message: f.message.value.trim(),
+  };
+
+  allNotices = [newNotice, ...allNotices];
+  localStorage.setItem("palapadNotices", JSON.stringify(allNotices));
+  noticeForm.reset();
+  addNoticePanel.classList.add("hidden");
+  applyFilters();
+});
+
+// Notices Rendering, Pinning, Category Filters & Live Search
 const noticesContainer = document.querySelector(".notices");
 const searchInput = document.querySelector("#search");
+const clearSearchBtn = document.querySelector("#clearSearch");
+const noticeCount = document.querySelector("#noticeCount");
+const filterButtons = document.querySelectorAll(".filter-chip");
+
+const togglePin = (id) => {
+  if (pinnedIds.includes(id)) {
+    pinnedIds = pinnedIds.filter((item) => item !== id);
+  } else {
+    pinnedIds = [...pinnedIds, id];
+  }
+  localStorage.setItem("palapadPinned", JSON.stringify(pinnedIds));
+  applyFilters();
+};
 
 const renderNotices = (items) => {
   noticesContainer.innerHTML = "";
+  noticeCount.textContent = `${items.length} ${items.length === 1 ? "Notice" : "Notices"}`;
 
   if (items.length === 0) {
-    noticesContainer.innerHTML = `<p class="empty-search">No matching notices found.</p>`;
+    noticesContainer.innerHTML = `<p class="empty-search">No matching notices found. Try clearing your search or selecting "All".</p>`;
     return;
   }
 
-  items.forEach((n) => {
+  // Sort pinned notices first
+  const sorted = [...items].sort((a, b) => {
+    const aPin = pinnedIds.includes(a.id) ? 1 : 0;
+    const bPin = pinnedIds.includes(b.id) ? 1 : 0;
+    return bPin - aPin;
+  });
+
+  sorted.forEach((n) => {
+    const isPinned = pinnedIds.includes(n.id);
     const article = document.createElement("article");
-    article.className = "notice";
+    article.className = isPinned ? "notice pinned" : "notice";
+
+    const topRow = document.createElement("div");
+    topRow.className = "notice-top";
 
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = n.tag;
 
+    const pinBtn = document.createElement("button");
+    pinBtn.type = "button";
+    pinBtn.className = isPinned ? "pin-btn active" : "pin-btn";
+    pinBtn.textContent = isPinned ? "Pinned" : "Pin";
+    pinBtn.addEventListener("click", () => togglePin(n.id));
+
+    topRow.append(tag, pinBtn);
+
+    const bodyDiv = document.createElement("div");
     const heading = document.createElement("h3");
     heading.textContent = n.title;
 
     const desc = document.createElement("p");
     desc.textContent = n.message;
+    bodyDiv.append(heading, desc);
 
-    article.append(tag, heading, desc);
+    const footerRow = document.createElement("div");
+    footerRow.className = "notice-footer";
+    footerRow.innerHTML = `<span>${n.author ?? "Palapad School"}</span><span>${n.date ?? "Recent"}</span>`;
+
+    article.append(topRow, bodyDiv, footerRow);
     noticesContainer.appendChild(article);
   });
 };
 
-searchInput.addEventListener("input", () => {
+const applyFilters = () => {
   const query = searchInput.value.trim().toLowerCase();
-  const matches = notices.filter(
-    (n) =>
+  clearSearchBtn.classList.toggle("hidden", query.length === 0);
+
+  const matches = allNotices.filter((n) => {
+    const matchesCategory = activeCategory === "All" || n.tag === activeCategory;
+    const matchesQuery =
       n.title.toLowerCase().includes(query) ||
       n.message.toLowerCase().includes(query) ||
-      n.tag.toLowerCase().includes(query)
-  );
+      n.tag.toLowerCase().includes(query);
+    return matchesCategory && matchesQuery;
+  });
+
   renderNotices(matches);
+};
+
+searchInput.addEventListener("input", applyFilters);
+
+clearSearchBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  applyFilters();
+  searchInput.focus();
 });
 
-renderNotices(notices);
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.dataset.category;
+    applyFilters();
+  });
+});
 
-// Theme Toggle (Light / Dark Green)
+applyFilters();
+
+// Theme Toggle (Light / Dark Earth & Forest)
 const root = document.documentElement;
 const toggle = document.querySelector("#themeToggle");
 
