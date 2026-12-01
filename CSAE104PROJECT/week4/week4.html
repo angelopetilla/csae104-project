@@ -57,45 +57,17 @@
           </div>
         </section>
 
-        <h2>Latest Notices</h2>
-
-        <div class="notices">
-          <article class="notice">
-            <span class="tag">Announcements</span>
-            <h3>General Assembly &amp; Orientation</h3>
-            <p>Parents, guardians, and students in Palapad, San Fabian are invited to the upcoming school briefing.</p>
-          </article>
-
-          <article class="notice">
-            <span class="tag">Academics</span>
-            <h3>Quarterly Assessment Schedule</h3>
-            <p>Classroom review guides and examination reminders will be posted by subject advisers this week.</p>
-          </article>
-
-          <article class="notice">
-            <span class="tag">Campus Life</span>
-            <h3>Clean &amp; Green Campus Drive</h3>
-            <p>Join our morning garden care and coastal-breeze clean-up activity around the school grounds.</p>
-          </article>
-
-          <article class="notice">
-            <span class="tag">Enrollment</span>
-            <h3>Visitor &amp; Document Requests</h3>
-            <p>Guests and parents may inquire at the school office during regular weekday office hours.</p>
-          </article>
-
-          <article class="notice">
-            <span class="tag">Safety</span>
-            <h3>Weather &amp; Class Advisories</h3>
-            <p>Check official municipal and school advisories for suspension or schedule updates in San Fabian.</p>
-          </article>
-
-          <article class="notice">
-            <span class="tag">Community</span>
-            <h3>PTA &amp; Barangay Coordination</h3>
-            <p>Upcoming coordination meeting for school programs and learner support initiatives in Palapad.</p>
-          </article>
+        <div class="notices-toolbar">
+          <h2>Latest Notices</h2>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search notices by title, tag, or keyword..."
+            aria-label="Search notices"
+          >
         </div>
+
+        <div class="notices"></div>
       </main>
 
       <aside id="schedules">
@@ -172,6 +144,6 @@
     </form>
   </section>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
