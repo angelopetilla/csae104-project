@@ -249,8 +249,41 @@ main {
   border-radius: calc(var(--radius) - 2px);
 }
 
-main h2 {
-  margin-top: 0;
+.notices-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.notices-toolbar h2 {
+  margin: 0;
+}
+
+#search {
+  width: 100%;
+  max-width: 320px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+#search:focus {
+  outline: 2px solid var(--brand);
+}
+
+.empty-search {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 0;
 }
 
 .notices {

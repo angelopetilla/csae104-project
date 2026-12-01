@@ -1,3 +1,5 @@
+import { notices } from "./notices.js";
+
 const screens = document.querySelectorAll(".screen");
 const show = (id) => {
   screens.forEach((s) => {
@@ -129,6 +131,50 @@ const savedUser = JSON.parse(localStorage.getItem("currentUser"));
 if (savedUser) {
   updateAuthUI(savedUser);
 }
+
+// Notices Rendering & Live Search
+const noticesContainer = document.querySelector(".notices");
+const searchInput = document.querySelector("#search");
+
+const renderNotices = (items) => {
+  noticesContainer.innerHTML = "";
+
+  if (items.length === 0) {
+    noticesContainer.innerHTML = `<p class="empty-search">No matching notices found.</p>`;
+    return;
+  }
+
+  items.forEach((n) => {
+    const article = document.createElement("article");
+    article.className = "notice";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = n.tag;
+
+    const heading = document.createElement("h3");
+    heading.textContent = n.title;
+
+    const desc = document.createElement("p");
+    desc.textContent = n.message;
+
+    article.append(tag, heading, desc);
+    noticesContainer.appendChild(article);
+  });
+};
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim().toLowerCase();
+  const matches = notices.filter(
+    (n) =>
+      n.title.toLowerCase().includes(query) ||
+      n.message.toLowerCase().includes(query) ||
+      n.tag.toLowerCase().includes(query)
+  );
+  renderNotices(matches);
+});
+
+renderNotices(notices);
 
 // Theme Toggle (Light / Dark Green)
 const root = document.documentElement;
