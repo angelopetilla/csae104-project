@@ -24,8 +24,9 @@ const userBadge = document.querySelector("#userBadge");
 const portalTag = document.querySelector("#portalTag");
 const welcomeText = document.querySelector("#welcomeText");
 const welcomeSubtext = document.querySelector("#welcomeSubtext");
-const heroAuthPrompt = document.querySelector("#heroAuthPrompt");
 const addNoticePanel = document.querySelector("#addNoticePanel");
+const aboutSection = document.querySelector("#aboutSection");
+const contactSection = document.querySelector("#contactSection");
 
 const updateAuthUI = (user) => {
   if (user) {
@@ -36,7 +37,6 @@ const updateAuthUI = (user) => {
       "You are logged in to the Palapad, San Fabian, Pangasinan School Notices Board. Pin important updates or post a new notice.";
     openLoginBtn.classList.add("hidden");
     openRegisterBtn.classList.add("hidden");
-    heroAuthPrompt.classList.add("hidden");
     openAddNoticeBtn.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
   } else {
@@ -44,32 +44,42 @@ const updateAuthUI = (user) => {
     portalTag.textContent = "Guest Portal • Week 4";
     welcomeText.textContent = "Welcome to Palapad, San Fabian, Pangasinan";
     welcomeSubtext.textContent =
-      "Browse public school announcements, schedules, and campus updates. Register or log in to personalize your student or parent portal view and post announcements.";
+      "Browse public school announcements, schedules, and campus updates. Register or log in using the top bar to personalize your portal view and post announcements.";
     openLoginBtn.classList.remove("hidden");
     openRegisterBtn.classList.remove("hidden");
-    heroAuthPrompt.classList.remove("hidden");
     openAddNoticeBtn.classList.add("hidden");
     addNoticePanel.classList.add("hidden");
     logoutBtn.classList.add("hidden");
   }
 };
 
-// Navigation & Auth Screen Switching
+// Navigation, About/Contact Drawers & Auth Screen Switching
 document.addEventListener("click", (e) => {
   const id = e.target.id;
-  const action = e.target.dataset.action;
 
-  if (id === "toLogin" || id === "openLogin" || action === "login") {
+  if (id === "toLogin" || id === "openLogin") {
     e.preventDefault();
     show("login");
   }
-  if (id === "toRegister" || id === "openRegister" || action === "register") {
+  if (id === "toRegister" || id === "openRegister") {
     e.preventDefault();
     show("register");
   }
   if (e.target.classList.contains("backToBoard")) {
     e.preventDefault();
     show("board");
+  }
+  if (id === "openAboutBtn") {
+    aboutSection.classList.toggle("hidden");
+    contactSection.classList.add("hidden");
+  }
+  if (id === "openContactBtn") {
+    contactSection.classList.toggle("hidden");
+    aboutSection.classList.add("hidden");
+  }
+  if (e.target.classList.contains("close-drawer")) {
+    const targetId = e.target.dataset.target;
+    document.getElementById(targetId)?.classList.add("hidden");
   }
   if (id === "openAddNotice") {
     addNoticePanel.classList.toggle("hidden");
@@ -227,7 +237,7 @@ const renderNotices = (items) => {
     const pinBtn = document.createElement("button");
     pinBtn.type = "button";
     pinBtn.className = isPinned ? "pin-btn active" : "pin-btn";
-    pinBtn.textContent = isPinned ? "Pinned" : "Pin";
+    pinBtn.textContent = isPinned ? "📌 Pinned" : "Pin";
     pinBtn.addEventListener("click", () => togglePin(n.id));
 
     topRow.append(tag, pinBtn);
@@ -284,14 +294,14 @@ filterButtons.forEach((btn) => {
 
 applyFilters();
 
-// Theme Toggle (Light / Dark Earth & Forest)
+// Theme Toggle (Light / Dark Earth & Forest with Symbols)
 const root = document.documentElement;
 const toggle = document.querySelector("#themeToggle");
 
 const setTheme = (name) => {
   const dark = name === "dark";
   root.dataset.theme = name;
-  toggle.textContent = dark ? "Light" : "Dark";
+  toggle.textContent = dark ? "☀️ Light" : "🌙 Dark";
   localStorage.setItem("theme", name);
 };
 

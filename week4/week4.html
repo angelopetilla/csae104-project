@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Palapad Notices Board — San Fabian, Pangasinan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,7 +42,7 @@
         <button id="openLogin" class="btn-outline" type="button">Log In</button>
         <button id="openRegister" class="btn-accent" type="button">Register</button>
         <button id="logout" class="btn-outline hidden" type="button">Log Out</button>
-        <button id="themeToggle" class="theme" type="button" aria-label="Toggle color theme">Dark</button>
+        <button id="themeToggle" class="theme" type="button" aria-label="Toggle color theme">🌙 Dark</button>
       </div>
     </header>
 
@@ -53,11 +56,11 @@
             </div>
             <h2 id="welcomeText">Welcome to Palapad, San Fabian, Pangasinan</h2>
             <p id="welcomeSubtext">
-              Browse public school announcements, schedules, and campus updates. Register or log in to personalize your student or parent portal view and post announcements.
+              Browse public school announcements, schedules, and campus updates. Register or log in using the top bar to personalize your portal view and post announcements.
             </p>
-            <div id="heroAuthPrompt" class="hero-cta">
-              <button type="button" class="btn-primary-inline" data-action="register">Create Free Account</button>
-              <button type="button" class="btn-secondary-inline" data-action="login">Member Log In</button>
+            <div class="hero-cta">
+              <button type="button" id="openAboutBtn" class="btn-primary-inline">About Us</button>
+              <button type="button" id="openContactBtn" class="btn-secondary-inline">Contact Us</button>
             </div>
           </div>
           <figure class="hero-media">
@@ -66,7 +69,31 @@
           </figure>
         </section>
 
-        <!-- Optional Post Notice Panel (Visible when Logged In) -->
+        <!-- About Us & Contact Us Info Drawer (Toggled by Hero Buttons) -->
+        <section id="aboutSection" class="info-drawer hidden" aria-label="About Palapad School">
+          <div class="info-drawer-header">
+            <h3>About Palapad School</h3>
+            <button type="button" class="btn-text close-drawer" data-target="aboutSection">Close</button>
+          </div>
+          <p>
+            Located in Barangay Palapad, San Fabian, Pangasinan, our school is committed to fostering academic excellence, environmental stewardship, and strong collaboration between learners, parents, and the local community.
+          </p>
+        </section>
+
+        <section id="contactSection" class="info-drawer hidden" aria-label="Contact Palapad School">
+          <div class="info-drawer-header">
+            <h3>Contact Us</h3>
+            <button type="button" class="btn-text close-drawer" data-target="contactSection">Close</button>
+          </div>
+          <div class="contact-grid">
+            <p><strong>Address:</strong> Brgy. Palapad, San Fabian, Pangasinan</p>
+            <p><strong>Office Hours:</strong> Monday – Friday, 8:00 AM – 4:00 PM</p>
+            <p><strong>Email:</strong> palapad.notices@school.edu.ph</p>
+            <p><strong>Phone:</strong> (075) 555-0148</p>
+          </div>
+        </section>
+
+        <!-- Post Notice Panel (Visible when Logged In) -->
         <section id="addNoticePanel" class="add-notice-card hidden" aria-label="Create New Notice">
           <div class="add-notice-header">
             <h3>Post a School Notice</h3>
@@ -93,12 +120,15 @@
             <p class="section-subtitle">Filter by category or search keywords below</p>
           </div>
           <div class="search-wrap">
-            <input
-              id="search"
-              type="search"
-              placeholder="Search title, tag, or keyword..."
-              aria-label="Search notices"
-            >
+            <div class="search-input-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                id="search"
+                type="search"
+                placeholder="Search title, tag, or keyword..."
+                aria-label="Search notices"
+              >
+            </div>
             <button id="clearSearch" type="button" class="btn-clear hidden" aria-label="Clear search">Clear</button>
           </div>
         </div>
