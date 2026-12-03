@@ -73,46 +73,60 @@ img {
   display: block;
 }
 
-/* Splash Screen */
+/* Splash Screen with Blended Photo Background */
 #splash {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(145deg, var(--green-dark) 0%, var(--green) 60%, var(--brown-dark) 100%);
+  background-image:
+    linear-gradient(145deg, rgba(28, 58, 35, 0.86) 0%, rgba(56, 102, 65, 0.78) 55%, rgba(78, 50, 25, 0.88) 100%),
+    url("palapadSchool.jpg");
+  background-size: cover;
+  background-position: center;
   color: #f6f1e7;
   padding: 24px;
 }
 
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 440px;
+}
+
 .splash-logo {
-  width: 90px;
-  height: 90px;
+  width: 94px;
+  height: 94px;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid #ebe2d1;
   background: #fffdf9;
   margin-bottom: 14px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
 }
 
 #splash .logo {
   margin: 0;
-  font-size: 2rem;
+  font-size: 2.1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 #splash p {
   margin: 6px 0 22px;
-  color: #ebe2d1;
-  font-size: 1.02rem;
+  color: #f2eadc;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
 }
 
 .loader {
   width: 42px;
   height: 42px;
-  border: 4px solid rgba(246, 241, 231, 0.28);
-  border-top-color: #d9c39e;
+  border: 4px solid rgba(246, 241, 231, 0.3);
+  border-top-color: #ebe2d1;
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -231,17 +245,6 @@ button:active {
   padding: 10px;
 }
 
-.btn-primary-inline {
-  background: var(--green);
-  color: #ffffff;
-}
-
-.btn-secondary-inline {
-  background: var(--beige-soft);
-  color: var(--brown-text);
-  border-color: var(--border);
-}
-
 .btn-accent {
   background: #ebe2d1;
   color: #3d2612;
@@ -261,7 +264,7 @@ button:active {
   padding: 4px 8px;
 }
 
-/* Main Grid & Landscape Hero */
+/* Main Grid */
 .page-grid {
   display: grid;
   gap: 20px;
@@ -275,18 +278,31 @@ main {
   padding: 0 16px;
 }
 
+/* Hero Banner with Text Over Blended Campus Photo */
 .hero-landscape {
-  background: var(--surface);
+  position: relative;
   border: 1px solid var(--border);
   border-left: 5px solid var(--brown);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 26px 22px;
   margin-bottom: 20px;
-  display: grid;
-  grid-template-columns: 1fr;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 18px;
-  align-items: center;
+  background-image:
+    linear-gradient(125deg, rgba(31, 63, 38, 0.88) 0%, rgba(56, 102, 65, 0.78) 52%, rgba(78, 50, 25, 0.84) 100%),
+    url("palapadSchool.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fffdf9;
   box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.hero-text {
+  max-width: 660px;
 }
 
 .hero-meta {
@@ -296,52 +312,65 @@ main {
   gap: 8px;
 }
 
-.count-pill {
+.hero-tag {
+  display: inline-block;
+  background: rgba(235, 226, 209, 0.94);
+  color: #3d2612;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hero-count {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--brown-text);
-  background: var(--beige-soft);
+  color: #f6f1e7;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(246, 241, 231, 0.35);
   padding: 2px 10px;
   border-radius: 999px;
 }
 
 .hero-text h2 {
-  margin: 10px 0 8px;
-  font-size: 1.55rem;
+  margin: 12px 0 8px;
+  font-size: 1.7rem;
   line-height: 1.25;
-  color: var(--green-text);
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
 .hero-text p {
   margin: 0;
-  color: var(--text-muted);
+  color: #f2eadc;
   font-size: 0.98rem;
+  max-width: 58ch;
 }
 
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
-.hero-media {
-  margin: 0;
+.btn-hero-primary {
+  background: #ebe2d1;
+  color: #3d2612;
+  font-weight: 700;
 }
 
-.hero-media img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: calc(var(--radius) - 3px);
-  border: 1px solid var(--border);
+.btn-hero-secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-color: rgba(246, 241, 231, 0.55);
+  backdrop-filter: blur(4px);
 }
 
-.hero-media figcaption {
-  margin-top: 6px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  text-align: right;
+.hero-caption {
+  align-self: flex-end;
+  font-size: 0.8rem;
+  color: rgba(246, 241, 231, 0.88);
 }
 
 /* About Us & Contact Us Drawers */
@@ -379,46 +408,102 @@ main {
   gap: 8px 16px;
 }
 
-/* Add Notice Card (Logged-in users) */
+/* Post Notices, Events, or Announcements Form Card */
 .add-notice-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 4px solid var(--green);
   border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 20px;
+  padding: 22px;
+  margin-bottom: 22px;
   box-shadow: var(--shadow);
 }
 
-.add-notice-header {
+.add-notice-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-.add-notice-header h3 {
-  margin: 0;
-  font-size: 1.15rem;
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brown-text);
+  margin-bottom: 4px;
+}
+
+.add-notice-top h3 {
+  margin: 0 0 4px;
+  font-size: 1.45rem;
+  line-height: 1.25;
   color: var(--green-text);
+}
+
+.form-intro {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
 }
 
 .notice-form-grid {
   display: grid;
-  gap: 10px;
+  gap: 14px;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .notice-form-grid input,
 .notice-form-grid select,
 .notice-form-grid textarea {
   width: 100%;
-  padding: 9px 12px;
+  padding: 11px 13px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--beige-page);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 0.95rem;
+}
+
+.notice-form-grid input:focus,
+.notice-form-grid select:focus,
+.notice-form-grid textarea:focus {
+  outline: 2px solid var(--green);
+  border-color: var(--green);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 2px;
+}
+
+.btn-submit-notice {
+  background: var(--green);
+  color: #ffffff;
+  padding: 11px 22px;
+  font-size: 0.95rem;
+  border-radius: 8px;
 }
 
 /* Notices Toolbar & Search with Icon */
@@ -772,8 +857,12 @@ footer {
 /* Tablet & Up */
 @media (min-width: 600px) {
   .hero-landscape {
-    grid-template-columns: 1.1fr 1.2fr;
-    padding: 22px;
+    padding: 32px 28px;
+    min-height: 300px;
+  }
+
+  .form-row-two {
+    grid-template-columns: 1fr 1fr;
   }
 
   .notices {

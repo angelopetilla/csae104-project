@@ -18,7 +18,6 @@ let activeCategory = "All";
 // UI elements for Guest vs. Logged-In state
 const openLoginBtn = document.querySelector("#openLogin");
 const openRegisterBtn = document.querySelector("#openRegister");
-const openAddNoticeBtn = document.querySelector("#openAddNotice");
 const logoutBtn = document.querySelector("#logout");
 const userBadge = document.querySelector("#userBadge");
 const portalTag = document.querySelector("#portalTag");
@@ -27,6 +26,13 @@ const welcomeSubtext = document.querySelector("#welcomeSubtext");
 const addNoticePanel = document.querySelector("#addNoticePanel");
 const aboutSection = document.querySelector("#aboutSection");
 const contactSection = document.querySelector("#contactSection");
+const noticeEmailInput = document.querySelector("#noticeEmail");
+const noticeDateInput = document.querySelector("#noticeDate");
+
+// Default the date picker to today's date
+if (noticeDateInput) {
+  noticeDateInput.valueAsDate = new Date();
+}
 
 const updateAuthUI = (user) => {
   if (user) {
@@ -34,26 +40,24 @@ const updateAuthUI = (user) => {
     portalTag.textContent = "Student / Parent Portal • Week 4";
     welcomeText.textContent = `Welcome, ${user.name}!`;
     welcomeSubtext.textContent =
-      "You are logged in to the Palapad, San Fabian, Pangasinan School Notices Board. Pin important updates or post a new notice.";
+      "You are logged in to the Palapad, San Fabian, Pangasinan School Notices Board. Pin important updates or share a new notice below.";
     openLoginBtn.classList.add("hidden");
     openRegisterBtn.classList.add("hidden");
-    openAddNoticeBtn.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
+    if (noticeEmailInput) noticeEmailInput.value = user.email;
   } else {
     userBadge.textContent = "Guest View • San Fabian, Pangasinan";
     portalTag.textContent = "Guest Portal • Week 4";
     welcomeText.textContent = "Welcome to Palapad, San Fabian, Pangasinan";
     welcomeSubtext.textContent =
-      "Browse public school announcements, schedules, and campus updates. Register or log in using the top bar to personalize your portal view and post announcements.";
+      "Browse public school announcements, schedules, and campus updates, or post an update to keep the school community informed.";
     openLoginBtn.classList.remove("hidden");
     openRegisterBtn.classList.remove("hidden");
-    openAddNoticeBtn.classList.add("hidden");
-    addNoticePanel.classList.add("hidden");
     logoutBtn.classList.add("hidden");
   }
 };
 
-// Navigation, About/Contact Drawers & Auth Screen Switching
+// Navigation, Post Notice Drawer, About/Contact Drawers & Auth Screen Switching
 document.addEventListener("click", (e) => {
   const id = e.target.id;
 
@@ -81,8 +85,9 @@ document.addEventListener("click", (e) => {
     const targetId = e.target.dataset.target;
     document.getElementById(targetId)?.classList.add("hidden");
   }
-  if (id === "openAddNotice") {
-    addNoticePanel.classList.toggle("hidden");
+  if (id === "openAddNotice" || id === "heroPostBtn") {
+    addNoticePanel.classList.remove("hidden");
+    addNoticePanel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   if (id === "closeAddNotice") {
     addNoticePanel.classList.add("hidden");
@@ -162,22 +167,31 @@ if (savedUser) {
   updateAuthUI(savedUser);
 }
 
-// Post New Notice (Logged-In Users)
+// Submit New Notice (Title, Category, Date, Message, Email)
 const noticeForm = document.querySelector("#noticeForm");
 noticeForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const f = noticeForm.elements;
   const activeUser = JSON.parse(localStorage.getItem("currentUser"));
 
+  const rawDate = f.date.value;
+  const formattedDate = rawDate
+    ? new Date(`${rawDate}T00:00:00`).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : new Date().toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+
   const newNotice = {
     id: Date.now(),
     tag: f.tag.value,
-    date: new Date().toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    }),
-    author: activeUser?.name ?? "School Member",
+    date: formattedDate,
+    author: activeUser?.name ?? f.email.value.trim(),
     title: f.title.value.trim(),
     message: f.message.value.trim(),
   };
@@ -185,6 +199,8 @@ noticeForm.addEventListener("submit", (e) => {
   allNotices = [newNotice, ...allNotices];
   localStorage.setItem("palapadNotices", JSON.stringify(allNotices));
   noticeForm.reset();
+  if (noticeDateInput) noticeDateInput.valueAsDate = new Date();
+  if (activeUser && noticeEmailInput) noticeEmailInput.value = activeUser.email;
   addNoticePanel.classList.add("hidden");
   applyFilters();
 });

@@ -10,12 +10,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Splash Screen -->
+  <!-- Splash Screen (With Blended Campus Photo Background) -->
   <section id="splash" class="screen">
-    <img src="palapadLogo.png" alt="Palapad School Logo" class="splash-logo">
-    <h1 class="logo">Palapad School Notices</h1>
-    <p>San Fabian, Pangasinan</p>
-    <div class="loader"></div>
+    <div class="splash-content">
+      <img src="palapadLogo.png" alt="Palapad School Logo" class="splash-logo">
+      <h1 class="logo">Palapad School Notices</h1>
+      <p>San Fabian, Pangasinan</p>
+      <div class="loader"></div>
+    </div>
   </section>
 
   <!-- Main Website Screen (Guest & Logged-In View) -->
@@ -38,9 +40,9 @@
       </nav>
 
       <div class="header-actions">
-        <button id="openAddNotice" class="btn-accent hidden" type="button">+ Post Notice</button>
+        <button id="openAddNotice" class="btn-accent" type="button">+ Post Notice</button>
         <button id="openLogin" class="btn-outline" type="button">Log In</button>
-        <button id="openRegister" class="btn-accent" type="button">Register</button>
+        <button id="openRegister" class="btn-outline" type="button">Register</button>
         <button id="logout" class="btn-outline hidden" type="button">Log Out</button>
         <button id="themeToggle" class="theme" type="button" aria-label="Toggle color theme">🌙 Dark</button>
       </div>
@@ -48,28 +50,27 @@
 
     <div class="page-grid">
       <main id="notices">
+        <!-- Hero Banner with Text Over Blended Campus Photo -->
         <section class="hero-landscape" aria-label="Campus Spotlight">
           <div class="hero-text">
             <div class="hero-meta">
-              <span id="portalTag" class="tag">Guest Portal &bull; Week 4</span>
-              <span id="noticeCount" class="count-pill">6 Active Notices</span>
+              <span id="portalTag" class="hero-tag">Guest Portal &bull; Week 4</span>
+              <span id="noticeCount" class="hero-count">6 Active Notices</span>
             </div>
             <h2 id="welcomeText">Welcome to Palapad, San Fabian, Pangasinan</h2>
             <p id="welcomeSubtext">
-              Browse public school announcements, schedules, and campus updates. Register or log in using the top bar to personalize your portal view and post announcements.
+              Browse public school announcements, schedules, and campus updates, or post an update to keep the school community informed.
             </p>
             <div class="hero-cta">
-              <button type="button" id="openAboutBtn" class="btn-primary-inline">About Us</button>
-              <button type="button" id="openContactBtn" class="btn-secondary-inline">Contact Us</button>
+              <button type="button" id="heroPostBtn" class="btn-hero-primary">+ Post a Notice</button>
+              <button type="button" id="openAboutBtn" class="btn-hero-secondary">About Us</button>
+              <button type="button" id="openContactBtn" class="btn-hero-secondary">Contact Us</button>
             </div>
           </div>
-          <figure class="hero-media">
-            <img src="palapadSchool.jpg" alt="Palapad school campus courtyard in landscape view">
-            <figcaption>Palapad Campus Grounds &bull; San Fabian, Pangasinan</figcaption>
-          </figure>
+          <span class="hero-caption">Palapad Campus Grounds &bull; San Fabian, Pangasinan</span>
         </section>
 
-        <!-- About Us & Contact Us Info Drawer (Toggled by Hero Buttons) -->
+        <!-- About Us & Contact Us Info Drawers -->
         <section id="aboutSection" class="info-drawer hidden" aria-label="About Palapad School">
           <div class="info-drawer-header">
             <h3>About Palapad School</h3>
@@ -93,24 +94,56 @@
           </div>
         </section>
 
-        <!-- Post Notice Panel (Visible when Logged In) -->
-        <section id="addNoticePanel" class="add-notice-card hidden" aria-label="Create New Notice">
-          <div class="add-notice-header">
-            <h3>Post a School Notice</h3>
-            <button id="closeAddNotice" type="button" class="btn-text">Cancel</button>
+        <!-- Share an Update / Post Notices Form Card -->
+        <section id="addNoticePanel" class="add-notice-card hidden" aria-label="Post Notices, Events, or Announcements">
+          <div class="add-notice-top">
+            <div>
+              <span class="eyebrow">SHARE AN UPDATE</span>
+              <h3>Post Notices, Events, or Announcements</h3>
+              <p class="form-intro">Submit information that may help keep the school community informed.</p>
+            </div>
+            <button id="closeAddNotice" type="button" class="btn-text">Close</button>
           </div>
+
           <form id="noticeForm" class="notice-form-grid">
-            <input name="title" placeholder="Notice Title (e.g., Science Fair Briefing)" required>
-            <select name="tag" aria-label="Notice Category">
-              <option value="Announcements">Announcements</option>
-              <option value="Academics">Academics</option>
-              <option value="Campus Life">Campus Life</option>
-              <option value="Enrollment">Enrollment</option>
-              <option value="Safety">Safety</option>
-              <option value="Community">Community</option>
-            </select>
-            <textarea name="message" rows="2" placeholder="Write the announcement details..." required></textarea>
-            <button type="submit" class="btn-primary">Publish Notice</button>
+            <div class="form-field">
+              <label for="noticeTitle">Title</label>
+              <input id="noticeTitle" name="title" placeholder="Enter the title" required>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="noticeTag">Category</label>
+                <select id="noticeTag" name="tag" required>
+                  <option value="" disabled selected>Select a category</option>
+                  <option value="Announcements">Announcements</option>
+                  <option value="Academics">Academics</option>
+                  <option value="Campus Life">Campus Life</option>
+                  <option value="Enrollment">Enrollment</option>
+                  <option value="Safety">Safety</option>
+                  <option value="Community">Community</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="noticeDate">Date</label>
+                <input id="noticeDate" name="date" type="date" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="noticeMessage">Message</label>
+              <textarea id="noticeMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="noticeEmail">Your Email</label>
+              <input id="noticeEmail" name="email" type="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit-notice">Submit Notice</button>
+            </div>
           </form>
         </section>
 
