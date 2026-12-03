@@ -3,262 +3,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#23472c">
+  <meta name="description" content="School notices, schedules, and community updates from Palapad, San Fabian, Pangasinan.">
   <title>Palapad Notices Board — San Fabian, Pangasinan</title>
+  <link rel="icon" href="palapadLogo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Splash Screen (With Blended Campus Photo Background) -->
-  <section id="splash" class="screen">
+  <!-- Splash Screen -->
+  <section id="splash" class="screen splash-screen" aria-label="Loading Palapad School Notices">
     <div class="splash-content">
       <img src="palapadLogo.png" alt="Palapad School Logo" class="splash-logo">
       <h1 class="logo">Palapad School Notices</h1>
       <p>San Fabian, Pangasinan</p>
-      <div class="loader"></div>
+      <div class="loader" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- Main Website Screen (Guest & Logged-In View) -->
-  <div id="board" class="screen hidden">
-    <header>
-      <div class="brand-wrap">
+  <!-- Main Website Screen: all original sections remain in the sidebar -->
+  <div id="board" class="screen app-layout hidden">
+    <aside class="sidebar" aria-label="Primary Sidebar">
+      <div class="sidebar-brand">
         <img src="palapadLogo.png" alt="Palapad School Logo" class="school-logo">
-        <div>
-          <h1>Palapad School Notices</h1>
-          <span id="userBadge" class="guest-badge">Guest View &bull; San Fabian, Pangasinan</span>
-        </div>
+        <h1>Palapad School Notices</h1>
+        <span id="userBadge" class="guest-badge">Guest View • San Fabian</span>
       </div>
 
-      <nav aria-label="Primary Navigation">
-        <ul>
-          <li><a href="#notices">Notices</a></li>
-          <li><a href="#schedules">Schedules</a></li>
-          <li><a href="#info">School Info</a></li>
+      <nav class="sidebar-nav" aria-label="Section Navigation">
+        <ul role="tablist" aria-orientation="vertical">
+          <li><button type="button" class="side-tab active" id="tab-notices" role="tab" aria-selected="true" aria-controls="noticesPanel" data-tab="noticesPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Notices</button></li>
+          <li><button type="button" class="side-tab" id="tab-schedules" role="tab" aria-selected="false" aria-controls="schedulesPanel" data-tab="schedulesPanel" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Schedules</button></li>
+          <li><button type="button" class="side-tab" id="tab-info" role="tab" aria-selected="false" aria-controls="infoPanel" data-tab="infoPanel" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>School Info</button></li>
+          <li><button type="button" class="side-tab" id="tab-post" role="tab" aria-selected="false" aria-controls="postPanel" data-tab="postPanel" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Post a Notice</button></li>
         </ul>
       </nav>
 
-      <div class="header-actions">
-        <button id="openLogin" class="btn-outline" type="button">Log In</button>
-        <button id="openRegister" class="btn-outline" type="button">Register</button>
-        <button id="logout" class="btn-outline hidden" type="button">Log Out</button>
-        <button id="themeToggle" class="theme" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+      <div class="sidebar-footer">
+        <button id="openLogin" class="btn-side-outline" type="button">Log In</button>
+        <button id="openRegister" class="btn-side-accent" type="button">Register</button>
+        <button id="logout" class="btn-side-outline hidden" type="button">Log Out</button>
+        <button id="themeToggle" class="btn-side-theme" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg><span>Dark theme</span>
+        </button>
       </div>
-    </header>
+    </aside>
 
-    <div class="page-grid">
-      <main id="notices">
-        <!-- Hero Banner with Text Over Blended Campus Photo -->
-        <section class="hero-landscape" aria-label="Campus Spotlight">
-          <div class="hero-text">
-            <div class="hero-meta">
-              <span id="portalTag" class="hero-tag">Guest Portal &bull; Week 4</span>
-              <span id="noticeCount" class="hero-count">6 Active Notices</span>
-            </div>
-            <h2 id="welcomeText">Welcome to Palapad, San Fabian, Pangasinan</h2>
-            <p id="welcomeSubtext">
-              Browse public school announcements, schedules, and campus updates, or post an update to keep the school community informed.
-            </p>
-            <div class="hero-cta">
-              <button type="button" id="heroPostBtn" class="btn-hero-primary">+ Post a Notice</button>
-              <button type="button" id="openAboutBtn" class="btn-hero-secondary">About Us</button>
-              <button type="button" id="openContactBtn" class="btn-hero-secondary">Contact Us</button>
-            </div>
-          </div>
-          <span class="hero-caption">Palapad Campus Grounds &bull; San Fabian, Pangasinan</span>
-        </section>
-
-        <!-- About Us & Contact Us Info Drawers -->
-        <section id="aboutSection" class="info-drawer hidden" aria-label="About Palapad School">
-          <div class="info-drawer-header">
-            <h3>About Palapad School</h3>
-            <button type="button" class="btn-text close-drawer" data-target="aboutSection">Close</button>
-          </div>
-          <p>
-            Located in Barangay Palapad, San Fabian, Pangasinan, our school is committed to fostering academic excellence, environmental stewardship, and strong collaboration between learners, parents, and the local community.
-          </p>
-        </section>
-
-        <section id="contactSection" class="info-drawer hidden" aria-label="Contact Palapad School">
-          <div class="info-drawer-header">
-            <h3>Contact Us</h3>
-            <button type="button" class="btn-text close-drawer" data-target="contactSection">Close</button>
-          </div>
-          <div class="contact-grid">
-            <p><strong>Address:</strong> Brgy. Palapad, San Fabian, Pangasinan</p>
-            <p><strong>Office Hours:</strong> Monday – Friday, 8:00 AM – 4:00 PM</p>
-            <p><strong>Email:</strong> palapad.notices@school.edu.ph</p>
-            <p><strong>Phone:</strong> (075) 555-0148</p>
-          </div>
-        </section>
-
-        <!-- Share an Update / Post Notices Form Card -->
-        <section id="addNoticePanel" class="add-notice-card hidden" aria-label="Post Notices, Events, or Announcements">
-          <div class="add-notice-top">
-            <div>
-              <span class="eyebrow">SHARE AN UPDATE</span>
-              <h3>Post Notices, Events, or Announcements</h3>
-              <p class="form-intro">Submit information that may help keep the school community informed.</p>
-            </div>
-            <button id="closeAddNotice" type="button" class="btn-text">Close</button>
-          </div>
-
-          <form id="noticeForm" class="notice-form-grid">
-            <div class="form-field">
-              <label for="noticeTitle">Title</label>
-              <input id="noticeTitle" name="title" placeholder="Enter the title" required>
-            </div>
-
-            <div class="form-row-two">
-              <div class="form-field">
-                <label for="noticeTag">Category</label>
-                <select id="noticeTag" name="tag" required>
-                  <option value="" disabled selected>Select a category</option>
-                  <option value="Announcements">Announcements</option>
-                  <option value="Academics">Academics</option>
-                  <option value="Campus Life">Campus Life</option>
-                  <option value="Enrollment">Enrollment</option>
-                  <option value="Safety">Safety</option>
-                  <option value="Community">Community</option>
-                </select>
+    <div class="content-wrap">
+      <main id="mainContent">
+        <!-- Notices panel -->
+        <section id="noticesPanel" class="tab-panel" role="tabpanel" aria-labelledby="tab-notices" tabindex="0">
+          <section class="hero-landscape" aria-label="Campus Spotlight">
+            <div class="hero-text">
+              <div class="hero-meta">
+                <span id="portalTag" class="hero-tag">Guest Portal</span>
+                <span id="noticeCount" class="hero-count">6 Notices</span>
               </div>
-
-              <div class="form-field">
-                <label for="noticeDate">Date</label>
-                <input id="noticeDate" name="date" type="date" required>
+              <h2 id="welcomeText">Welcome to Palapad, San Fabian, Pangasinan</h2>
+              <p id="welcomeSubtext">Browse public school announcements, schedules, and campus updates, or post an update to keep the school community informed.</p>
+              <div class="hero-cta">
+                <button type="button" id="openAboutBtn" class="btn-hero-primary">About Us</button>
+                <button type="button" id="openContactBtn" class="btn-hero-secondary">Contact Us</button>
               </div>
             </div>
+            <img class="hero-art" src="palapadSchool.jpg" alt="Palapad school campus grounds in San Fabian, Pangasinan">
+            <span class="hero-caption">Palapad Campus Grounds • San Fabian, Pangasinan</span>
+          </section>
 
-            <div class="form-field">
-              <label for="noticeMessage">Message</label>
-              <textarea id="noticeMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          <section id="aboutDrawer" class="panel-card info-drawer hidden" aria-label="About Palapad School" aria-live="polite">
+            <div class="drawer-head">
+              <div><span class="eyebrow">ABOUT US</span><h3>About Palapad School</h3></div>
+              <button type="button" class="btn-drawer-close" data-close="aboutDrawer">Close</button>
             </div>
+            <p class="panel-desc">Located in Barangay Palapad, San Fabian, Pangasinan, our school is committed to fostering academic excellence, environmental stewardship, and strong collaboration between learners, parents, and the local community.</p>
+          </section>
 
-            <div class="form-field">
-              <label for="noticeEmail">Your Email</label>
-              <input id="noticeEmail" name="email" type="email" placeholder="Enter your email" required>
+          <section id="contactDrawer" class="panel-card info-drawer hidden" aria-label="Contact Palapad School" aria-live="polite">
+            <div class="drawer-head">
+              <div><span class="eyebrow">CONTACT US</span><h3>Get in Touch</h3></div>
+              <button type="button" class="btn-drawer-close" data-close="contactDrawer">Close</button>
             </div>
+            <div class="info-grid">
+              <div class="info-item"><h3>Address</h3><p>Brgy. Palapad, San Fabian, Pangasinan</p></div>
+              <div class="info-item"><h3>Office Hours</h3><p>Monday – Friday, 8:00 AM – 4:00 PM</p></div>
+              <div class="info-item"><h3>Email</h3><p><a href="mailto:palapad.notices@school.edu.ph">palapad.notices@school.edu.ph</a></p></div>
+              <div class="info-item"><h3>Phone</h3><p><a href="tel:+63755550148">(075) 555-0148</a></p></div>
+            </div>
+            <p class="verify-note">Please confirm the email address and phone number are current before publishing this site.</p>
+          </section>
 
-            <div class="form-actions">
-              <button type="submit" class="btn-submit-notice">Submit Notice</button>
+          <div class="notices-toolbar">
+            <div><h2>Latest Notices</h2><p class="section-subtitle">Filter by category or search keywords below</p></div>
+            <div class="search-wrap">
+              <label class="search-input-box" for="search">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                <input id="search" type="search" placeholder="Search title, tag, or keyword..." aria-label="Search notices by title, tag, or keyword">
+                <kbd aria-hidden="true">⌘ K</kbd>
+              </label>
+              <button id="clearSearch" type="button" class="btn-clear hidden" aria-label="Clear search">Clear</button>
             </div>
-          </form>
+          </div>
+
+          <div id="categoryFilters" class="filter-bar" role="group" aria-label="Filter notices by category">
+            <button type="button" class="filter-chip active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-category="Announcements" aria-pressed="false">Announcements</button>
+            <button type="button" class="filter-chip" data-category="Academics" aria-pressed="false">Academics</button>
+            <button type="button" class="filter-chip" data-category="Campus Life" aria-pressed="false">Campus Life</button>
+            <button type="button" class="filter-chip" data-category="Enrollment" aria-pressed="false">Enrollment</button>
+            <button type="button" class="filter-chip" data-category="Safety" aria-pressed="false">Safety</button>
+            <button type="button" class="filter-chip" data-category="Community" aria-pressed="false">Community</button>
+          </div>
+
+          <div class="notices" aria-live="polite" aria-busy="false"></div>
         </section>
 
-        <div class="notices-toolbar">
-          <div>
-            <h2>Latest Notices</h2>
-            <p class="section-subtitle">Filter by category or search keywords below</p>
+        <!-- Schedules panel -->
+        <section id="schedulesPanel" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-schedules" tabindex="0" aria-label="Important Dates and Schedules">
+          <div class="panel-card">
+            <span class="eyebrow">CAMPUS CALENDAR</span>
+            <h2>Important Dates &amp; Schedules</h2>
+            <p class="panel-desc">Upcoming meetings, assessments, and regular school activities in Palapad.</p>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Event / Advisory</th><th>Schedule</th></tr></thead>
+              <tbody>
+                <tr><td>PTA Meeting</td><td>Friday, 8:30 AM</td></tr>
+                <tr><td>Exam Reminders</td><td>Next Monday</td></tr>
+                <tr><td>Clean &amp; Green Drive</td><td>Wednesday, 7:00 AM</td></tr>
+                <tr><td>Office Inquiries</td><td>Mon–Fri, 8:00 AM–4:00 PM</td></tr>
+              </tbody>
+            </table></div>
+            <p class="verify-note">Add exact dates and a last-updated time when this calendar is maintained by the school.</p>
           </div>
-          <div class="search-wrap">
-            <div class="search-input-box">
-              <span class="search-icon" aria-hidden="true">🔍</span>
-              <input
-                id="search"
-                type="search"
-                placeholder="Search title, tag, or keyword..."
-                aria-label="Search notices"
-              >
+        </section>
+
+        <!-- School Info panel -->
+        <section id="infoPanel" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-info" tabindex="0" aria-label="School Information">
+          <div class="panel-card">
+            <span class="eyebrow">ABOUT &amp; CONTACT</span>
+            <h2>Palapad School Information</h2>
+            <p class="panel-desc">Located in Barangay Palapad, San Fabian, Pangasinan, our school is committed to fostering academic excellence, environmental stewardship, and strong collaboration between learners, parents, and the local community.</p>
+            <div class="info-grid">
+              <div class="info-item"><h3>Campus Location</h3><p>Brgy. Palapad, San Fabian, Pangasinan</p></div>
+              <div class="info-item"><h3>Registrar &amp; Admin Hours</h3><p>Monday – Friday, 8:00 AM – 4:00 PM</p></div>
+              <div class="info-item"><h3>Official Email</h3><p><a href="mailto:palapad.notices@school.edu.ph">palapad.notices@school.edu.ph</a></p></div>
+              <div class="info-item"><h3>Telephone</h3><p><a href="tel:+63755550148">(075) 555-0148</a></p></div>
             </div>
-            <button id="clearSearch" type="button" class="btn-clear hidden" aria-label="Clear search">Clear</button>
+            <p class="verify-note">Please confirm the listed contact details are official and current.</p>
           </div>
-        </div>
+        </section>
 
-        <div id="categoryFilters" class="filter-bar" role="group" aria-label="Filter notices by category">
-          <button type="button" class="filter-chip active" data-category="All">All</button>
-          <button type="button" class="filter-chip" data-category="Announcements">Announcements</button>
-          <button type="button" class="filter-chip" data-category="Academics">Academics</button>
-          <button type="button" class="filter-chip" data-category="Campus Life">Campus Life</button>
-          <button type="button" class="filter-chip" data-category="Enrollment">Enrollment</button>
-          <button type="button" class="filter-chip" data-category="Safety">Safety</button>
-          <button type="button" class="filter-chip" data-category="Community">Community</button>
-        </div>
-
-        <div class="notices"></div>
+        <!-- Post a Notice panel -->
+        <section id="postPanel" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-post" tabindex="0" aria-label="Post a Notice">
+          <div class="panel-card">
+            <span class="eyebrow">SHARE AN UPDATE</span>
+            <h2>Post a Notice</h2>
+            <p class="panel-desc">Submit information that may help keep the school community informed.</p>
+            <p class="demo-note">Demo mode: posts are saved in this browser only and are not sent to the school or other visitors.</p>
+            <p id="postAuthMessage" class="message" role="status"></p>
+            <form id="noticeForm" class="notice-form-grid">
+              <div class="form-field"><label for="noticeTitle">Title</label><input id="noticeTitle" name="title" maxlength="100" placeholder="Enter the title" required></div>
+              <div class="form-row-two">
+                <div class="form-field"><label for="noticeTag">Category</label><select id="noticeTag" name="tag" required><option value="" disabled selected>Select a category</option><option value="Announcements">Announcements</option><option value="Academics">Academics</option><option value="Campus Life">Campus Life</option><option value="Enrollment">Enrollment</option><option value="Safety">Safety</option><option value="Community">Community</option></select></div>
+                <div class="form-field"><label for="noticeDate">Date</label><input id="noticeDate" name="date" type="date" required></div>
+              </div>
+              <div class="form-field"><label for="noticeMessage">Message</label><textarea id="noticeMessage" name="message" rows="4" maxlength="1200" placeholder="Write your message here..." required></textarea></div>
+              <div class="form-field"><label for="noticeEmail">Your Email</label><input id="noticeEmail" name="email" type="email" placeholder="Enter your email" autocomplete="email" required></div>
+              <div class="form-actions"><button type="submit" class="btn-submit-notice">Post Notice</button></div>
+            </form>
+          </div>
+        </section>
       </main>
 
-      <aside id="schedules">
-        <div class="sidebar-card">
-          <h2>Important Dates</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Event / Advisory</th>
-                <th>Schedule</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>PTA Meeting</td>
-                <td>Friday, 8:30 AM</td>
-              </tr>
-              <tr>
-                <td>Exam Reminders</td>
-                <td>Next Monday</td>
-              </tr>
-              <tr>
-                <td>Clean &amp; Green Drive</td>
-                <td>Wednesday, 7:00 AM</td>
-              </tr>
-              <tr>
-                <td>Office Inquiries</td>
-                <td>Mon–Fri, 8:00 AM–4:00 PM</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sidebar-card campus-note">
-          <h3>Campus Office Hours</h3>
-          <p><strong>Location:</strong> Brgy. Palapad, San Fabian, Pangasinan</p>
-          <p><strong>Registrar &amp; Admin:</strong> Monday to Friday, 8:00 AM – 4:00 PM</p>
-        </div>
-      </aside>
-
-      <footer id="info">
-        <p>Palapad, San Fabian, Pangasinan &bull; School Notices Board (Week 4)</p>
+      <footer class="site-footer">
+        <p>Palapad, San Fabian, Pangasinan • School Notices Board (Week 4)</p>
+        <div id="systemStatus" class="system-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span><strong id="statusTitle">Preparing notice board…</strong><small id="statusDetail">Local demo • Checking browser storage</small></span></div>
       </footer>
     </div>
   </div>
 
   <!-- Register Screen -->
-  <section id="register" class="screen auth-screen hidden">
+  <section id="register" class="screen auth-screen hidden" aria-labelledby="registerTitle">
     <form id="regForm" class="card">
-      <div class="auth-header">
-        <img src="palapadLogo.png" alt="Palapad School Logo" class="school-logo">
-        <h2>Create Account</h2>
-        <p class="auth-sub">Join the Palapad School Notices Portal</p>
-      </div>
-      <input name="name" placeholder="Full Name" required>
-      <input name="email" type="email" placeholder="Email" required>
-      <input name="password" type="password" placeholder="Password (min. 8 characters)" required>
-      <input name="confirm" type="password" placeholder="Confirm password" required>
+      <div class="auth-header"><img src="palapadLogo.png" alt="Palapad School Logo" class="school-logo"><h2 id="registerTitle">Create Account</h2><p class="auth-sub">Join the Palapad School Notices Portal</p></div>
+      <p class="demo-note">Demo account only. Account data stays in this browser. Do not use a password you use elsewhere.</p>
+      <label class="sr-only" for="regName">Full Name</label><input id="regName" name="name" placeholder="Full Name" autocomplete="name" required>
+      <label class="sr-only" for="regEmail">Email</label><input id="regEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
+      <label class="sr-only" for="regPassword">Password</label><input id="regPassword" name="password" type="password" placeholder="Password (min. 8 characters)" autocomplete="new-password" required>
+      <label class="sr-only" for="regConfirm">Confirm password</label><input id="regConfirm" name="confirm" type="password" placeholder="Confirm password" autocomplete="new-password" required>
       <button type="submit" class="btn-primary">Register</button>
-      <p id="regMsg" class="message"></p>
-      <div class="auth-links">
-        <a href="#" id="toLogin">I already have an account</a>
-        <a href="#" class="backToBoard">Continue as Guest</a>
-      </div>
+      <p id="regMsg" class="message" role="status" aria-live="polite"></p>
+      <div class="auth-links"><a href="#" id="toLogin">I already have an account</a><a href="#" class="backToBoard">Continue as Guest</a></div>
     </form>
   </section>
 
   <!-- Log In Screen -->
-  <section id="login" class="screen auth-screen hidden">
+  <section id="login" class="screen auth-screen hidden" aria-labelledby="loginTitle">
     <form id="logForm" class="card">
-      <div class="auth-header">
-        <img src="palapadLogo.png" alt="Palapad School Logo" class="school-logo">
-        <h2>Log In</h2>
-        <p class="auth-sub">Welcome back to Palapad, San Fabian</p>
-      </div>
-      <input name="email" type="email" placeholder="Email" required>
-      <input name="password" type="password" placeholder="Password" required>
+      <div class="auth-header"><img src="palapadLogo.png" alt="Palapad School Logo" class="school-logo"><h2 id="loginTitle">Log In</h2><p class="auth-sub">Welcome back to Palapad, San Fabian</p></div>
+      <p class="demo-note">Demo account only. Sign-in works on this browser and is not connected to a school account service.</p>
+      <label class="sr-only" for="loginEmail">Email</label><input id="loginEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
+      <label class="sr-only" for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
       <button type="submit" class="btn-primary">Log In</button>
-      <p id="logMsg" class="message"></p>
-      <div class="auth-links">
-        <a href="#" id="toRegister">Create an account</a>
-        <a href="#" class="backToBoard">Continue as Guest</a>
-      </div>
+      <p id="logMsg" class="message" role="status" aria-live="polite"></p>
+      <div class="auth-links"><a href="#" id="toRegister">Create an account</a><a href="#" class="backToBoard">Continue as Guest</a></div>
     </form>
   </section>
 

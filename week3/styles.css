@@ -14,10 +14,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 1rem;
@@ -27,6 +23,10 @@ body {
   color: var(--text);
   display: grid;
   gap: 16px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 img {
@@ -131,11 +131,18 @@ header h1 {
   color: var(--brand-dark);
   text-decoration: none;
   font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .side-nav a:hover {
   background: var(--brand-soft);
   border-color: var(--brand);
+}
+
+.side-nav a.active {
+  background: var(--brand-dark);
+  color: #ffffff;
+  border-color: var(--brand-dark);
 }
 
 /* Main Content and Landscape Hero */
@@ -186,7 +193,8 @@ main h2 {
   grid-template-columns: 1fr;
 }
 
-.notice {
+.notice,
+.info-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -194,13 +202,15 @@ main h2 {
   margin-bottom: 0;
 }
 
-.notice h3 {
+.notice h3,
+.info-card h3 {
   margin: 8px 0 6px;
   color: var(--brand-dark);
 }
 
-.notice p {
-  margin: 0;
+.notice p,
+.info-card p {
+  margin: 6px 0 0;
 }
 
 .tag {
@@ -212,10 +222,6 @@ main h2 {
   padding: 2px 8px;
   font-size: 0.85rem;
   font-weight: 600;
-}
-
-.schedules-section {
-  margin-top: 24px;
 }
 
 footer {

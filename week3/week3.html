@@ -21,14 +21,14 @@
     <h2>Sections</h2>
     <nav aria-label="Sidebar Navigation">
       <ul class="side-nav">
-        <li><a href="#notices">Notices</a></li>
-        <li><a href="#schedules">Schedules</a></li>
-        <li><a href="#info">School Info</a></li>
+        <li><a href="#notices" class="tab-link active" data-target="notices">Notices</a></li>
+        <li><a href="#schedules" class="tab-link" data-target="schedules">Schedules</a></li>
+        <li><a href="#info" class="tab-link" data-target="info">School Info</a></li>
       </ul>
     </nav>
   </aside>
 
-  <main id="notices">
+  <main>
     <section class="hero-landscape" aria-label="Campus Spotlight">
       <div class="hero-text">
         <span class="tag">Guest Portal &bull; Week 3</span>
@@ -43,47 +43,51 @@
       </div>
     </section>
 
-    <h2>Latest Notices</h2>
+    <!-- Notices Section (Default Visible) -->
+    <section id="notices" class="tab-panel" aria-label="Latest Notices">
+      <h2>Latest Notices</h2>
 
-    <div class="notices">
-      <article class="notice">
-        <span class="tag">Announcements</span>
-        <h3>General Assembly &amp; Orientation</h3>
-        <p>Parents, guardians, and students in Palapad, San Fabian are invited to the upcoming school briefing.</p>
-      </article>
+      <div class="notices">
+        <article class="notice">
+          <span class="tag">Announcements</span>
+          <h3>General Assembly &amp; Orientation</h3>
+          <p>Parents, guardians, and students in Palapad, San Fabian are invited to the upcoming school briefing.</p>
+        </article>
 
-      <article class="notice">
-        <span class="tag">Academics</span>
-        <h3>Quarterly Assessment Schedule</h3>
-        <p>Classroom review guides and examination reminders will be posted by subject advisers this week.</p>
-      </article>
+        <article class="notice">
+          <span class="tag">Academics</span>
+          <h3>Quarterly Assessment Schedule</h3>
+          <p>Classroom review guides and examination reminders will be posted by subject advisers this week.</p>
+        </article>
 
-      <article class="notice">
-        <span class="tag">Campus Life</span>
-        <h3>Clean &amp; Green Campus Drive</h3>
-        <p>Join our morning garden care and coastal-breeze clean-up activity around the school grounds.</p>
-      </article>
+        <article class="notice">
+          <span class="tag">Campus Life</span>
+          <h3>Clean &amp; Green Campus Drive</h3>
+          <p>Join our morning garden care and coastal-breeze clean-up activity around the school grounds.</p>
+        </article>
 
-      <article class="notice">
-        <span class="tag">Enrollment</span>
-        <h3>Visitor &amp; Document Requests</h3>
-        <p>Guests and parents may inquire at the school office during regular weekday office hours.</p>
-      </article>
+        <article class="notice">
+          <span class="tag">Enrollment</span>
+          <h3>Visitor &amp; Document Requests</h3>
+          <p>Guests and parents may inquire at the school office during regular weekday office hours.</p>
+        </article>
 
-      <article class="notice">
-        <span class="tag">Safety</span>
-        <h3>Weather &amp; Class Advisories</h3>
-        <p>Check official municipal and school advisories for suspension or schedule updates in San Fabian.</p>
-      </article>
+        <article class="notice">
+          <span class="tag">Safety</span>
+          <h3>Weather &amp; Class Advisories</h3>
+          <p>Check official municipal and school advisories for suspension or schedule updates in San Fabian.</p>
+        </article>
 
-      <article class="notice">
-        <span class="tag">Community</span>
-        <h3>PTA &amp; Barangay Coordination</h3>
-        <p>Upcoming coordination meeting for school programs and learner support initiatives in Palapad.</p>
-      </article>
-    </div>
+        <article class="notice">
+          <span class="tag">Community</span>
+          <h3>PTA &amp; Barangay Coordination</h3>
+          <p>Upcoming coordination meeting for school programs and learner support initiatives in Palapad.</p>
+        </article>
+      </div>
+    </section>
 
-    <section id="schedules" class="schedules-section" aria-label="Important Dates">
+    <!-- Schedules Section (Shown when Schedules is clicked) -->
+    <section id="schedules" class="tab-panel hidden" aria-label="Important Dates">
       <h2>Important Dates</h2>
       <table>
         <thead>
@@ -112,10 +116,41 @@
         </tbody>
       </table>
     </section>
+
+    <!-- School Info Section (Shown when School Info is clicked) -->
+    <section id="info" class="tab-panel hidden" aria-label="School Information">
+      <h2>School Information</h2>
+      <div class="info-card">
+        <h3>Palapad Elementary School</h3>
+        <p><strong>Location:</strong> Barangay Palapad, San Fabian, Pangasinan</p>
+        <p><strong>Office Hours:</strong> Monday to Friday, 8:00 AM – 4:00 PM</p>
+        <p><strong>About Our Campus:</strong> Committed to fostering academic excellence, environmental stewardship, and strong collaboration between learners, parents, and the local community.</p>
+        <p><strong>Portal Note:</strong> Public Guest Notices Board (Week 3)</p>
+      </div>
+    </section>
   </main>
 
-  <footer id="info">
+  <footer>
     <p>Palapad, San Fabian, Pangasinan &bull; Public Guest Notices Board (Week 3)</p>
   </footer>
+
+  <script>
+    const tabLinks = document.querySelectorAll(".tab-link");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetId = link.dataset.target;
+
+        tabLinks.forEach((item) => item.classList.remove("active"));
+        link.classList.add("active");
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== targetId);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
