@@ -456,7 +456,6 @@ const renderNotices = (items) => {
     if (notice.date) date.dateTime = notice.date;
     footer.append(author, date);
 
-    // Edit & Delete action buttons below each notice
     const actionsRow = document.createElement("div");
     actionsRow.className = "notice-actions";
 
