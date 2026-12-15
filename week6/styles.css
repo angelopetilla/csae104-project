@@ -1,0 +1,43 @@
+.notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .45rem;
+  margin-top: .7rem;
+  padding-top: .65rem;
+  border-top: 1px dashed var(--border);
+}
+
+.notice-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .34rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: var(--beige-page);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.notice-action-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notice-action-btn.edit-btn:hover {
+  border-color: var(--green);
+  color: var(--green-text);
+  background: var(--green-soft);
+}
+
+.notice-action-btn.delete-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}

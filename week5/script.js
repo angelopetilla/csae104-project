@@ -83,7 +83,7 @@ const openTab = (panelId, focusPanel = false) => {
 const updateAuthUI = (user) => {
   const signedIn = Boolean(user);
   document.querySelector("#userBadge").textContent = signedIn ? `Logged in: ${user.name}` : "Guest View • San Fabian";
-  document.querySelector("#portalTag").textContent = signedIn ? "Student / Parent Portal • Week 4" : "Guest Portal • Week 4";
+  document.querySelector("#portalTag").textContent = signedIn ? "Student / Parent Portal" : "Guest Portal";
   document.querySelector("#welcomeText").textContent = signedIn ? `Welcome, ${user.name}!` : "Welcome to Palapad, San Fabian, Pangasinan";
   document.querySelector("#welcomeSubtext").textContent = signedIn
     ? "You are logged in to the Palapad, San Fabian, Pangasinan School Notices Board. Pin important updates or share a new notice."
@@ -116,22 +116,10 @@ const hashPassword = async (password) => {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 };
 
-const showLogin = (message = "", destination = "postPanel") => {
-  pendingTab = destination;
-  loginMessage.textContent = message;
-  registerMessage.textContent = "";
-  showScreen("login");
-  document.querySelector("#loginEmail").focus();
-};
-
-// Tab keyboard support and section switching
+// Tab keyboard support and section switching (no account required for Post a Notice)
 sideTabs.forEach((button, index) => {
   button.addEventListener("click", () => {
     const panelId = button.dataset.tab;
-    if (panelId === "postPanel" && !currentUser()) {
-      showLogin("Log in to post a notice. You can continue browsing as a guest.");
-      return;
-    }
     postAuthMessage.textContent = "";
     openTab(panelId);
   });
@@ -147,12 +135,10 @@ sideTabs.forEach((button, index) => {
 });
 
 // About/contact drawers and screen links
-
 document.addEventListener("click", (event) => {
   const control = event.target.closest("button, a");
   if (!control) return;
   const id = control.id;
-
   if (id === "openLogin") {
     loginMessage.textContent = "";
     showScreen("login");
@@ -270,7 +256,6 @@ logForm.addEventListener("submit", async (event) => {
     loginMessage.textContent = "";
     showScreen("board");
     openTab(pendingTab);
-    if (pendingTab === "postPanel") postAuthMessage.textContent = "You are signed in. Your demo post will be saved only in this browser.";
   } catch (error) {
     loginMessage.textContent = error.message || "Sign-in could not be completed. Please try again.";
   }
@@ -279,22 +264,14 @@ logForm.addEventListener("submit", async (event) => {
 const storedUser = currentUser();
 if (storedUser) updateAuthUI(storedUser);
 
-// Store posts and pins locally; no school server is connected in this demo.
+// Store posts and pins locally; works for both guests and signed-in users.
 const persistNotices = () => safeWrite("palapadNotices", allNotices);
 
 noticeForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const user = currentUser();
-  if (!user) {
-    showLogin("Log in to post a notice. You can continue browsing as a guest.");
-    return;
-  }
-
   const fields = noticeForm.elements;
-  if (fields.email.value.trim().toLowerCase() !== user.email.toLowerCase()) {
-    postAuthMessage.textContent = "Use the email associated with your signed-in demo account.";
-    return;
-  }
+  const submittedEmail = fields.email.value.trim();
   const selectedDate = fields.date.value;
   const formattedDate = selectedDate
     ? new Intl.DateTimeFormat("en-PH", { dateStyle: "medium", timeZone: "Asia/Manila" }).format(new Date(`${selectedDate}T12:00:00+08:00`))
@@ -303,7 +280,7 @@ noticeForm.addEventListener("submit", (event) => {
     id: Date.now(),
     tag: fields.tag.value,
     date: formattedDate,
-    author: user.name,
+    author: user ? user.name : (submittedEmail || "Guest Contributor"),
     title: fields.title.value.trim(),
     message: fields.message.value.trim(),
   };
@@ -311,7 +288,9 @@ noticeForm.addEventListener("submit", (event) => {
   persistNotices();
   noticeForm.reset();
   noticeDateInput.value = setTodayDate();
-  noticeEmailInput.value = user.email;
+  if (user) {
+    noticeEmailInput.value = user.email;
+  }
   postAuthMessage.className = "message success";
   postAuthMessage.textContent = "Notice added to this browser’s local demo board.";
   applyFilters();
@@ -319,16 +298,10 @@ noticeForm.addEventListener("submit", (event) => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// Search, category filters, notice count, and pins
-const togglePin = (id, title) => {
-  if (!currentUser()) {
-    showLogin("Log in to pin notices. You can continue browsing as a guest.", "noticesPanel");
-    return;
-  }
+// Search, category filters, notice count, and pins (no account required to pin)
+const togglePin = (id) => {
   pinnedIds = pinnedIds.includes(id) ? pinnedIds.filter((item) => item !== id) : [...pinnedIds, id];
   safeWrite("palapadPinned", pinnedIds);
-  postAuthMessage.className = "message success";
-  postAuthMessage.textContent = `${title} ${pinnedIds.includes(id) ? "pinned" : "unpinned"}. Pins are saved in this browser.`;
   applyFilters();
 };
 
@@ -343,7 +316,6 @@ const renderNotices = (items) => {
     noticesContainer.append(empty);
     return;
   }
-
   const sorted = [...items].sort((a, b) => {
     const pinOrder = Number(pinnedIds.includes(b.id)) - Number(pinnedIds.includes(a.id));
     if (pinOrder) return pinOrder;
@@ -351,7 +323,6 @@ const renderNotices = (items) => {
     const dateB = Date.parse(b.date || "") || Number(b.id) || 0;
     return dateB - dateA;
   });
-
   sorted.forEach((notice) => {
     const isPinned = pinnedIds.includes(notice.id);
     const article = document.createElement("article");
@@ -375,16 +346,14 @@ const renderNotices = (items) => {
     const pinLabel = document.createElement("span");
     pinLabel.textContent = isPinned ? "Pinned" : "Pin";
     pinButton.append(pinIcon, pinLabel);
-    pinButton.addEventListener("click", () => togglePin(notice.id, notice.title));
+    pinButton.addEventListener("click", () => togglePin(notice.id));
     topRow.append(tag, pinButton);
-
     const title = document.createElement("h3");
     title.textContent = notice.title;
     const message = document.createElement("p");
     message.textContent = notice.message;
     const body = document.createElement("div");
     body.append(title, message);
-
     const footer = document.createElement("div");
     footer.className = "notice-footer";
     const author = document.createElement("span");
@@ -410,11 +379,13 @@ const applyFilters = () => {
 };
 
 searchInput.addEventListener("input", applyFilters);
+
 clearSearchBtn.addEventListener("click", () => {
   searchInput.value = "";
   applyFilters();
   searchInput.focus();
 });
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
@@ -426,11 +397,13 @@ filterButtons.forEach((button) => {
     applyFilters();
   });
 });
+
 applyFilters();
 
 // Theme preference
 const root = document.documentElement;
 const themeToggle = document.querySelector("#themeToggle");
+
 const setTheme = (theme) => {
   const dark = theme === "dark";
   root.dataset.theme = theme;
@@ -442,6 +415,7 @@ const setTheme = (theme) => {
     : '<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>';
   try { localStorage.setItem("theme", theme); } catch { /* Theme still works for this visit. */ }
 };
+
 const systemPrefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
 setTheme(safeRead("theme", systemPrefersDark ? "dark" : "light"));
 themeToggle.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
@@ -451,6 +425,7 @@ const status = document.querySelector("#systemStatus");
 const statusTitle = document.querySelector("#statusTitle");
 const statusDetail = document.querySelector("#statusDetail");
 const statusTime = (date) => new Intl.DateTimeFormat("en-PH", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" }).format(date);
+
 function refreshStatus() {
   const online = navigator.onLine;
   const updated = safeRead("palapadLastUpdated", null);
@@ -458,6 +433,7 @@ function refreshStatus() {
   statusTitle.textContent = storageAvailable ? "Local demo ready" : "Browser storage unavailable";
   statusDetail.textContent = `${online ? "Internet online" : "Offline"} • visible only in this browser${updated ? ` • saved ${statusTime(new Date(updated))}` : " • sample board"}`;
 }
+
 window.addEventListener("online", refreshStatus);
 window.addEventListener("offline", refreshStatus);
 window.setInterval(refreshStatus, 60_000);
