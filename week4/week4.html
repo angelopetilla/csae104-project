@@ -147,6 +147,49 @@
           </div>
 
           <div class="notices"></div>
+
+          <!-- Post a Notice Section Below Latest Notices -->
+          <section class="panel-card post-notice-section" aria-labelledby="postNoticeHeading">
+            <span class="eyebrow">SHARE AN UPDATE</span>
+            <h2 id="postNoticeHeading">Post a notice</h2>
+            <p class="panel-desc">Submit an announcement or campus update for the school community.</p>
+            <form id="postNoticeForm" class="post-notice-form">
+              <div class="form-group">
+                <label for="noticeTitle">Title</label>
+                <input id="noticeTitle" name="title" type="text" required>
+              </div>
+
+              <div class="form-group">
+                <label for="noticeCategory">Category</label>
+                <select id="noticeCategory" name="category" required>
+                  <option value="Academics" selected>Academics</option>
+                  <option value="Announcements">Announcements</option>
+                  <option value="Campus Life">Campus Life</option>
+                  <option value="Enrollment">Enrollment</option>
+                  <option value="Safety">Safety</option>
+                  <option value="Community">Community</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="noticeDate">Date</label>
+                <input id="noticeDate" name="date" type="date" required>
+              </div>
+
+              <div class="form-group">
+                <label for="noticeMessage">Message</label>
+                <textarea id="noticeMessage" name="message" rows="5" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="noticeEmail">Your email</label>
+                <input id="noticeEmail" name="email" type="email" required>
+              </div>
+
+              <p id="postNoticeMsg" class="message" role="status"></p>
+              <button type="submit" class="btn-post-notice">Post notice</button>
+            </form>
+          </section>
         </section>
 
         <!-- 2. SCHEDULES PANEL -->

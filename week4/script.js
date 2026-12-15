@@ -29,8 +29,8 @@ sideTabs.forEach((btn) => {
   });
 });
 
-// State (stored in localStorage so pins persist)
-const allNotices = JSON.parse(localStorage.getItem("palapadNotices")) ?? [...defaultNotices];
+// State (stored in localStorage so notices and pins persist)
+let allNotices = JSON.parse(localStorage.getItem("palapadNotices")) ?? [...defaultNotices];
 let pinnedIds = JSON.parse(localStorage.getItem("palapadPinned")) ?? [];
 let activeCategory = "All";
 
@@ -43,6 +43,18 @@ const welcomeText = document.querySelector("#welcomeText");
 const welcomeSubtext = document.querySelector("#welcomeSubtext");
 const aboutDrawer = document.querySelector("#aboutDrawer");
 const contactDrawer = document.querySelector("#contactDrawer");
+const noticeEmailInput = document.querySelector("#noticeEmail");
+const noticeDateInput = document.querySelector("#noticeDate");
+
+const getTodayDate = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+noticeDateInput.value = getTodayDate();
 
 const updateAuthUI = (user) => {
   if (user) {
@@ -53,6 +65,7 @@ const updateAuthUI = (user) => {
     openLoginBtn.classList.add("hidden");
     openRegisterBtn.classList.add("hidden");
     logoutBtn.classList.remove("hidden");
+    noticeEmailInput.value = user.email;
   } else {
     portalTag.textContent = "Guest Portal";
     welcomeText.textContent = "Welcome to Palapad, San Fabian, Pangasinan";
@@ -166,12 +179,14 @@ if (savedUser) {
   updateAuthUI(savedUser);
 }
 
-// Notices Rendering, Pinning, Category Filters & Live Search
+// Notices Rendering, Posting, Pinning, Category Filters & Live Search
 const noticesContainer = document.querySelector(".notices");
 const searchInput = document.querySelector("#search");
 const clearSearchBtn = document.querySelector("#clearSearch");
 const noticeCount = document.querySelector("#noticeCount");
 const filterButtons = document.querySelectorAll(".filter-chip");
+const postNoticeForm = document.querySelector("#postNoticeForm");
+const postNoticeMsg = document.querySelector("#postNoticeMsg");
 
 const togglePin = (id) => {
   if (pinnedIds.includes(id)) {
@@ -251,6 +266,48 @@ const applyFilters = () => {
 
   renderNotices(matches);
 };
+
+postNoticeForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.querySelector("#noticeTitle").value.trim();
+  const category = document.querySelector("#noticeCategory").value;
+  const rawDate = document.querySelector("#noticeDate").value;
+  const message = document.querySelector("#noticeMessage").value.trim();
+  const email = document.querySelector("#noticeEmail").value.trim();
+  const activeUser = JSON.parse(localStorage.getItem("currentUser"));
+
+  if (!title || !message) return;
+
+  const formattedDate = rawDate
+    ? new Date(`${rawDate}T12:00:00`).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "Recent";
+
+  const newNotice = {
+    id: Date.now(),
+    tag: category,
+    date: formattedDate,
+    author: activeUser?.name || email || "Palapad Community",
+    title,
+    message,
+  };
+
+  allNotices = [newNotice, ...allNotices];
+  localStorage.setItem("palapadNotices", JSON.stringify(allNotices));
+
+  postNoticeForm.reset();
+  noticeDateInput.value = getTodayDate();
+  if (activeUser?.email) {
+    noticeEmailInput.value = activeUser.email;
+  }
+
+  postNoticeMsg.className = "message success";
+  postNoticeMsg.textContent = "Notice posted!";
+  applyFilters();
+});
 
 searchInput.addEventListener("input", applyFilters);
 

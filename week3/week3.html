@@ -31,11 +31,11 @@
   <main>
     <section class="hero-landscape" aria-label="Campus Spotlight">
       <div class="hero-text">
-        <span class="tag">Guest Portal &bull; Week 3</span>
+        <span class="tag">Guest Portal</span>
         <h2>Welcome to Palapad Elementary School</h2>
         <p>
-          Browse public school announcements, schedules, and campus updates as a guest.
-          Account registration and login features will be added in Week 4.
+          Browse public school announcements, schedules, and campus updates as a guest,
+          or share a new notice with the school community below.
         </p>
       </div>
       <div class="hero-media">
@@ -47,7 +47,7 @@
     <section id="notices" class="tab-panel" aria-label="Latest Notices">
       <h2>Latest Notices</h2>
 
-      <div class="notices">
+      <div class="notices" id="noticesList">
         <article class="notice">
           <span class="tag">Announcements</span>
           <h3>General Assembly &amp; Orientation</h3>
@@ -84,6 +84,46 @@
           <p>Upcoming coordination meeting for school programs and learner support initiatives in Palapad.</p>
         </article>
       </div>
+
+      <!-- Post a Notice Section (Below Latest Notices) -->
+      <section class="post-notice-section" aria-labelledby="postNoticeHeading">
+        <h2 id="postNoticeHeading">Post a notice</h2>
+        <form id="postNoticeForm" class="post-notice-form">
+          <div class="form-group">
+            <label for="noticeTitle">Title</label>
+            <input type="text" id="noticeTitle" name="title" required>
+          </div>
+
+          <div class="form-group">
+            <label for="noticeCategory">Category</label>
+            <select id="noticeCategory" name="category" required>
+              <option value="Academics" selected>Academics</option>
+              <option value="Announcements">Announcements</option>
+              <option value="Campus Life">Campus Life</option>
+              <option value="Enrollment">Enrollment</option>
+              <option value="Safety">Safety</option>
+              <option value="Community">Community</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="noticeDate">Date</label>
+            <input type="date" id="noticeDate" name="date" required>
+          </div>
+
+          <div class="form-group">
+            <label for="noticeMessage">Message</label>
+            <textarea id="noticeMessage" name="message" rows="5" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="noticeEmail">Your email</label>
+            <input type="email" id="noticeEmail" name="email" required>
+          </div>
+
+          <button type="submit" class="btn-post-notice">Post notice</button>
+        </form>
+      </section>
     </section>
 
     <!-- Schedules Section (Shown when Schedules is clicked) -->
@@ -125,13 +165,13 @@
         <p><strong>Location:</strong> Barangay Palapad, San Fabian, Pangasinan</p>
         <p><strong>Office Hours:</strong> Monday to Friday, 8:00 AM – 4:00 PM</p>
         <p><strong>About Our Campus:</strong> Committed to fostering academic excellence, environmental stewardship, and strong collaboration between learners, parents, and the local community.</p>
-        <p><strong>Portal Note:</strong> Public Guest Notices Board (Week 3)</p>
+        <p><strong>Portal Note:</strong> Public Guest Notices Board</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Palapad, San Fabian, Pangasinan &bull; Public Guest Notices Board (Week 3)</p>
+    <p>Palapad, San Fabian, Pangasinan &bull; Public Guest Notices Board</p>
   </footer>
 
   <script>
@@ -150,6 +190,44 @@
           panel.classList.toggle("hidden", panel.id !== targetId);
         });
       });
+    });
+
+    // Functional Post a Notice handler
+    const postNoticeForm = document.getElementById("postNoticeForm");
+    const noticesList = document.getElementById("noticesList");
+
+    postNoticeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const title = document.getElementById("noticeTitle").value.trim();
+      const category = document.getElementById("noticeCategory").value;
+      const dateValue = document.getElementById("noticeDate").value;
+      const message = document.getElementById("noticeMessage").value.trim();
+      const email = document.getElementById("noticeEmail").value.trim();
+
+      if (!title || !message) return;
+
+      const article = document.createElement("article");
+      article.className = "notice";
+
+      const tagSpan = document.createElement("span");
+      tagSpan.className = "tag";
+      tagSpan.textContent = category;
+
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+
+      const bodyP = document.createElement("p");
+      bodyP.textContent = message;
+
+      const metaP = document.createElement("p");
+      metaP.className = "notice-meta";
+      metaP.textContent = `Posted on ${dateValue} • ${email}`;
+
+      article.append(tagSpan, heading, bodyP, metaP);
+      noticesList.prepend(article);
+
+      postNoticeForm.reset();
     });
   </script>
 </body>
